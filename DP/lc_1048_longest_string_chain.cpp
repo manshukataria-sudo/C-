@@ -9,7 +9,7 @@ using namespace std;
  * SC = O(N)
  * https://leetcode.com/problems/longest-string-chain/
  */
-class Solution {
+ class Solution {
    public:
     bool can_added(string& a, string& b) {
         int m = a.size();
