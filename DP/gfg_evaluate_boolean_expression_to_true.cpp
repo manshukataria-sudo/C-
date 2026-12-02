@@ -11,6 +11,7 @@ using namespace std;
 class Solution {
    public:
     vector<int> f(int i, int j, string& s, vector<vector<vector<int>>>& dp) {
+
         if (i == j) {
             if (s[i] == 'T') {
                 return {1, 0};
@@ -35,14 +36,17 @@ class Solution {
             if (s[k] == '&') {
                 ans[0] += (left[0] * right[0]);
                 ans[1] += (left[0] * right[1] + right[0] * left[1] + left[1] * right[1]);
-            } else if (s[k] == '|') {
+            } 
+            else if (s[k] == '|') {
                 ans[0] += (left[0] * right[1] + right[0] * left[1] + left[0] * right[0]);
                 ans[1] += (left[1] * right[1]);
-            } else if (s[k] == '^') {
+            } 
+            else if (s[k] == '^') {
                 ans[0] += (left[0] * right[1] + right[0] * left[1]);
                 ans[1] += (left[0] * right[0] + left[1] * right[1]);
             }
         }
+
         return dp[i][j] = ans;
     }
     int countWays(string& s) {
@@ -50,6 +54,7 @@ class Solution {
         int n = s.size();
 
         vector<vector<vector<int>>> dp(n, vector<vector<int>>(n, vector<int>(2, -1)));
+        
         return f(0, n - 1, s, dp)[0];
     }
 };
