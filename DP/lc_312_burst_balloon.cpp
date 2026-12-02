@@ -20,10 +20,13 @@ class Solution {
         }
 
         int ans = -1;
+
         for (int k = i; k <= j; k++) {
             int cost = nums[k];
+
             (i > 0) ? cost *= nums[i - 1] : cost *= 1;
             (j < nums.size() - 1) ? cost *= nums[j + 1] : cost *= 1;
+
             ans = max(ans, cost + f(i, k - 1, nums, dp) + f(k + 1, j, nums, dp));
         }
 
@@ -33,6 +36,7 @@ class Solution {
         int n = nums.size();
 
         vector<vector<int>> dp(n, vector<int>(n, -1));
+
         return f(0, n - 1, nums, dp);
     }
 };
