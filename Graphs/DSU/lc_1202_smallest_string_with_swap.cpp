@@ -5,7 +5,7 @@
 
 /**
  * https://leetcode.com/problems/smallest-string-with-swaps/description/
- * TC = O(nlogn)
+ * TC = O(N) * o(klogk)
  * SC = O(n)
  */
 using namespace std;
