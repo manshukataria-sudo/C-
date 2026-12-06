@@ -31,16 +31,11 @@ class Trie {
             if (!temp->children.count(word[i])) {
                 TrieNode* newNode = new TrieNode(word[i]);
                 temp->children[word[i]] = newNode;
-
-                if (i == n - 1) {
-                    newNode->terminal = true;
-                }
             }
             temp = temp->children[word[i]];
-            if (i == n - 1) {
-                temp->terminal = true;
-            }
         }
+
+        temp -> terminal = true;
     }
 
     bool search(string word) {
