@@ -75,3 +75,68 @@ class Solution {
         return ans;
     }
 };
+
+// class TrieNode {
+//    public:
+//     bool terminal;
+//     vector<TrieNode*> children;
+
+//     TrieNode() {
+//         terminal = false;
+//         children.resize(26, 0);
+//     }
+// };
+// class Solution {
+// public:
+//     void insert(TrieNode* root, string& word) {
+
+//         int n = word.size();
+
+//         for (int i = 0; i < n; i++) {
+//             if (!root->children[word[i] - 'a']) {
+//                 root->children[word[i] - 'a'] = new TrieNode();
+//             }
+
+//             root = root->children[word[i] - 'a'];
+//         }
+//         root->terminal = true;
+//     }
+
+//     bool compare(TrieNode* root, string& word) {
+//         int n = word.size();
+
+//         for (int i = 0; i < n; i++) {
+//             if (!root->children[word[i] - 'a']) {
+//                 return false;
+//             } else {
+//                 root = root->children[word[i] - 'a'];
+//                 if (!root->terminal) {
+//                     return false;
+//                 }
+//             }
+//         }
+
+//         return true;
+//     }
+
+//     string longestWord(vector<string>& words) {
+
+//         TrieNode* root = new TrieNode();
+
+//         for (string& word : words) {
+//             insert(root, word);
+//         }
+
+//         string ans = "";
+//         for (string& word : words) {
+//             if (compare(root, word)) {
+//                 if ((ans.size() < word.size()) ||
+//                     (ans.size() == word.size() && word < ans)) {
+//                     ans = word;
+//                 }
+//             }
+//         }
+
+//         return ans;
+//     }
+// };
