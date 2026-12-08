@@ -4,7 +4,7 @@
 using namespace std;
 
 /**
- * Using BFS to count the distint no. of nodes as it will be equal to the no. of distinct no. of
+ * Using BFS to count the distinct no. of nodes as it will be equal to the no. of distinct no. of
  * Substrings possible
  * https://www.geeksforgeeks.org/problems/count-of-distinct-substrings/1
  *
