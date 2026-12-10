@@ -52,3 +52,39 @@ class Solution {
         return true;
     }
 };
+
+// Using the DFS
+
+class Solution {
+   public:
+    /* Using the DFS */
+    bool dfs(int src, vector<vector<int>>& graph, vector<int>& color, int curr) {
+        color[src] = curr;
+
+        for (auto adj : graph[src]) {
+            if (color[adj] == -1) {
+                if (!dfs(adj, graph, color, !curr)) {
+                    return false;
+                }
+            } else if (color[adj] == curr) {
+                return false;
+            }
+        }
+
+        return true;
+    }
+    bool isBipartite(vector<vector<int>>& graph) {
+        int n = graph.size();
+        vector<int> color(n, -1);
+
+        for (int i = 0; i < n; i++) {
+            if (color[i] == -1) {
+                if (!dfs(i, graph, color, 0)) {
+                    return false;
+                }
+            }
+        }
+
+        return true;
+    }
+};
